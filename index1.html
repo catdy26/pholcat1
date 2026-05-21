@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title> Thossahol & Pinon — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Athiti:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:1;padding:1;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --cr:#FAF5EE;--cr2:#F2E9DC;--cr3:#E5D5C0;--cr4:#D9C5A8;
+  --br:#6B3F2A;--br2:#8C5840;--br3:#A87050;
+  --gd:#C4965A;--gd2:#D4AE78;--gd3:#E8CFA0;
+  --bg:#c7545e;--dk:#2C1A0E;
+}
+html{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+body{background:var(--cr);color:var(--dk);font-family:'Athiti',sans-serif;overflow-x:hidden;overflow-y:hidden}
+body.unlocked{overflow-y:auto}
+
+/* ── ENVELOPE ── */
+#env-page{
+  position:fixed;inset:0;background:var(--cr2);z-index:999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;overflow:hidden;
+  transition:transform 1s cubic-bezier(.77,0,.18,1),opacity 0.5s ease;
+}
+#env-page::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 25%,rgba(196,150,90,0.13) 0%,transparent 60%),
+             radial-gradient(ellipse at 75% 75%,rgba(124,50,56,0.09) 0%,transparent 55%);
+}
+#env-page.fly-away{transform:translateY(-105vh);opacity:0;pointer-events:none}
+.env-hint{
+  position:absolute;bottom:40px;
+  font-family:'Athiti',sans-serif;font-size:12px;font-weight:300;
+  letter-spacing:0.28em;color:var(--br3);text-transform:uppercase;
+  animation:floaty 2.4s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{opacity:0.4;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+
+.env-card{
+  width:272px;background:var(--cr);
+  box-shadow:0 24px 64px rgba(44,26,14,0.2),0 4px 18px rgba(44,26,14,0.1);
+  padding:32px 26px 28px;text-align:center;position:relative;
+  border:1px solid var(--cr3);
+}
+.env-card::before{content:'';position:absolute;inset:6px;border:0.7px solid var(--gd3);pointer-events:none}
+.ecorn{position:absolute;width:13px;height:13px;border-color:var(--gd2);border-style:solid}
+.ecorn.tl{top:9px;left:9px;border-width:1.5px 0 0 1.5px}
+.ecorn.tr{top:9px;right:9px;border-width:1.5px 1.5px 0 0}
+.ecorn.bl{bottom:9px;left:9px;border-width:0 0 1.5px 1.5px}
+.ecorn.br{bottom:9px;right:9px;border-width:0 1.5px 1.5px 0}
+.env-to{font-family:'Athiti',sans-serif;font-size:10px;font-weight:300;letter-spacing:0.32em;color:var(--br3);text-transform:uppercase;margin-bottom:4px}
+.env-names{font-family:'Italiana',serif;font-size:38px;color:var(--br);line-height:1.15;margin:12px 0 2px}
+.env-and{font-family:'Italiana',serif;font-size:18px;color:var(--gd);letter-spacing:0.06em}
+.env-date{font-family:'Athiti',sans-serif;font-size:12px;font-weight:300;letter-spacing:0.28em;color:var(--br3);margin-top:12px}
+.env-seal{width:42px;height:42px;border-radius:50%;background:var(--br);border:2px solid var(--gd2);display:flex;align-items:center;justify-content:center;margin:18px auto 0}
+.env-seal span{font-family:'Italiana',serif;font-size:13px;color:var(--gd2);letter-spacing:1px}
+.tap-txt{font-family:'Athiti',sans-serif;font-weight:300;font-size:13px;letter-spacing:0.18em;color:var(--br3);text-align:center;margin-top:22px}
+
+/* ── MAIN ── */
+#main{opacity:0;transition:opacity 0.9s ease 0.2s}
+#main.show{opacity:1}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 26px 80px;position:relative}
+#s-hero{background:var(--cr)}
+#s-story{background:var(--cr2)}
+#s-details{background:var(--cr)}
+#s-gallery{background:var(--cr2)}
+#s-music{background:var(--cr)}
+#s-gift{background:var(--dk)}
+#s-rsvp{background:linear-gradient(155deg,#1E0D06 0%,var(--br) 65%,#3A1810 100%)}
+#s-close{background:var(--cr2)}
+
+/* labels & titles */
+.s-label{font-family:'Athiti',sans-serif;font-size:10px;font-weight:300;letter-spacing:0.38em;color:var(--gd);text-transform:uppercase;margin-bottom:10px}
+.s-title{font-family:'Italiana',serif;font-size:clamp(28px,8vw,44px);color:var(--br);text-align:center;margin-bottom:10px;line-height:1.1}
+.thin-rule{width:56px;height:1px;background:linear-gradient(to right,transparent,var(--gd2),transparent);margin:16px auto}
+
+/* ── HERO ── */
+.hero-box{max-width:308px;width:100%;text-align:center;position:relative;padding:38px 26px 34px;border:1px solid var(--cr4);background:rgba(250,245,238,0.75)}
+.hero-box::before{content:'';position:absolute;inset:5px;border:0.7px solid var(--gd3);pointer-events:none}
+.hcorn{position:absolute;width:11px;height:11px;border-color:var(--gd);border-style:solid}
+.hcorn.tl{top:8px;left:8px;border-width:1.5px 0 0 1.5px}.hcorn.tr{top:8px;right:8px;border-width:1.5px 1.5px 0 0}
+.hcorn.bl{bottom:8px;left:8px;border-width:0 0 1.5px 1.5px}.hcorn.br{bottom:8px;right:8px;border-width:0 1.5px 1.5px 0}
+.hero-pre{font-family:'Athiti',sans-serif;font-size:10px;font-weight:300;letter-spacing:0.3em;color:var(--br3);text-transform:uppercase;margin-bottom:16px}
+.h-name{font-family:'Italiana',serif;font-size:clamp(42px,12vw,60px);color:var(--br);line-height:1}
+.h-amp{font-family:'Italiana',serif;font-size:clamp(20px,5vw,28px);color:var(--gd);display:block;margin:4px 0;letter-spacing:0.05em}
+.hero-full{font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;letter-spacing:0.2em;color:var(--br3);margin-top:16px}
+.hero-date-txt{font-family:'Italiana',serif;font-size:17px;color:var(--br);letter-spacing:0.08em}
+.hero-invite{font-family:'Athiti',sans-serif;font-size:12px;font-weight:300;letter-spacing:0.14em;color:var(--br3);margin-top:5px}
+.scr-arrow{position:absolute;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:'Athiti',sans-serif;font-size:9px;font-weight:300;letter-spacing:0.22em;color:var(--br3);text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ── TIMELINE ── */
+.tl-wrap{width:100%;max-width:330px;position:relative;padding-left:12px}
+.tl-wrap::before{content:'';position:absolute;left:30px;top:6px;bottom:6px;width:0.8px;background:linear-gradient(to bottom,transparent,var(--gd2) 15%,var(--gd2) 85%,transparent)}
+.tl-row{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px;opacity:0;transform:translateX(-16px);transition:all 0.55s cubic-bezier(.22,1,.36,1)}
+.tl-row.vis{opacity:1;transform:translateX(0)}
+.tl-num{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--gd2);background:var(--cr2);display:flex;align-items:center;justify-content:center;font-family:'Italiana',serif;font-size:13px;color:var(--gd)}
+.tl-text h3{font-family:'Italiana',serif;font-size:17px;color:var(--br);margin-bottom:3px}
+.tl-text p{font-family:'Athiti',sans-serif;font-size:14px;font-weight:300;color:var(--br3);line-height:1.7}
+
+/* ── DETAILS ── */
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:330px;margin-top:8px}
+.det-card{background:var(--cr2);border:0.8px solid var(--cr4);padding:18px 12px;text-align:center;opacity:0;transform:translateY(16px);transition:all 0.5s ease}
+.det-card.vis{opacity:1;transform:translateY(0)}
+.det-card.full{grid-column:1/-1}
+.det-icon{font-size:20px;margin-bottom:8px;display:block}
+.det-card h3{font-family:'Athiti',sans-serif;font-size:9px;font-weight:500;letter-spacing:0.28em;color:var(--gd);text-transform:uppercase;margin-bottom:6px}
+.det-card p{font-family:'Italiana',serif;font-size:16px;color:var(--br);line-height:1.5}
+.det-card small{font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:var(--br3);display:block;margin-top:3px}
+
+/* ── GALLERY ── */
+.gallery-note{font-family:'Athiti',sans-serif;font-size:12px;font-weight:300;color:var(--br3);text-align:center;margin-bottom:16px;line-height:1.8}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;width:100%;max-width:330px;
+}
+.gallery-slot{
+  aspect-ratio:3/4;background:var(--cr3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;cursor:pointer;
+  border:0.8px solid var(--cr4);
+}
+.gallery-slot.tall{grid-row:span 2;aspect-ratio:auto}
+.gallery-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-slot .slot-placeholder{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gallery-slot .slot-placeholder span{font-size:22px;opacity:0.4}
+.gallery-slot .slot-placeholder p{font-family:'Athiti',sans-serif;font-size:10px;font-weight:300;color:var(--br3);letter-spacing:0.12em}
+.gallery-slot input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.gallery-upload-hint{font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:var(--br3);margin-top:12px;letter-spacing:0.1em;font-style:italic}
+
+/* ── MUSIC ── */
+.music-box{max-width:310px;width:100%;background:var(--cr2);border:0.8px solid var(--cr4);padding:28px 22px;text-align:center;margin-top:10px}
+/* vinyl */
+.vinyl-wrap{display:flex;justify-content:center;margin-bottom:20px}
+.vinyl{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at center,#3A2012 0%,#4A2A18 30%,#2C1A0E 31%,#2C1A0E 45%,#3A2012 46%,#4A2A18 60%,#2C1A0E 61%,#2C1A0E 74%,#3A2012 75%,#2C1A0E 100%);display:flex;align-items:center;justify-content:center;animation:spin 6s linear infinite;animation-play-state:paused;box-shadow:0 4px 20px rgba(44,26,14,0.3)}
+.vinyl.playing{animation-play-state:running}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.vinyl-center{width:22px;height:22px;border-radius:50%;background:var(--gd);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--dk)}
+.song-title{font-family:'Italiana',serif;font-size:20px;color:var(--br);margin-bottom:4px}
+.song-artist{font-family:'Athiti',sans-serif;font-size:12px;font-weight:300;color:var(--br3);letter-spacing:0.12em;margin-bottom:16px}
+/* custom controls */
+.mu-controls{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:10px}
+.mu-play-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--br);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cr);font-size:16px;
+  transition:background 0.2s,transform 0.15s;
+}
+.mu-play-btn:hover{background:var(--br2);transform:scale(1.06)}
+.mu-progress{flex:1;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:var(--cr4);outline:none;cursor:pointer;accent-color:var(--br)}
+.mu-time{font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:var(--br3);min-width:34px;text-align:right}
+.mu-note{font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:var(--br3);font-style:italic;line-height:1.7}
+/* owner edit hint */
+.owner-hint{
+  margin-top:16px;padding:10px 14px;
+  background:rgba(196,150,90,0.1);border:0.8px dashed var(--gd3);
+  font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:var(--br3);
+  line-height:1.7;text-align:left;
+}
+
+/* ── GIFT ── */
+#s-gift .s-label{color:var(--gd2)}
+#s-gift .s-title{color:var(--cr2)}
+.gift-wrap{max-width:310px;width:100%;margin-top:6px}
+.gift-intro{font-family:'Athiti',sans-serif;font-size:14px;font-weight:300;color:rgba(250,245,238,0.65);text-align:center;line-height:1.9;margin-bottom:24px}
+/* QR card */
+.gift-card{background:rgba(255,255,255,0.05);border:0.8px solid rgba(255,255,255,0.12);padding:24px 20px;margin-bottom:14px}
+.gift-card h3{font-family:'Italiana',serif;font-size:18px;color:var(--gd2);margin-bottom:4px;text-align:center}
+.gift-card .gift-sub{font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:rgba(250,245,238,0.45);letter-spacing:0.18em;text-align:center;margin-bottom:16px}
+/* QR upload zone */
+.qr-zone{
+  width:140px;height:140px;
+  background:var(--cr2);
+  border:1px solid var(--cr4);
+  margin:0 auto 12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.qr-zone img{width:100%;height:100%;object-fit:contain;display:none}
+.qr-zone .qr-ph{display:flex;flex-direction:column;align-items:center;gap:6px}
+.qr-zone .qr-ph span{font-size:28px;opacity:0.35}
+.qr-zone .qr-ph p{font-family:'Athiti',sans-serif;font-size:10px;font-weight:300;color:var(--br3);letter-spacing:0.1em;text-align:center}
+.qr-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+/* bank */
+.bank-card{background:rgba(255,255,255,0.05);border:0.8px solid rgba(255,255,255,0.12);padding:20px;margin-bottom:14px}
+.bank-card h3{font-family:'Italiana',serif;font-size:18px;color:var(--gd2);margin-bottom:14px;text-align:center}
+.bank-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,0.07)}
+.bank-row:last-child{border-bottom:none;padding-bottom:0}
+.bank-label{font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:rgba(250,245,238,0.45);letter-spacing:0.1em}
+.bank-val{font-family:'Athiti',sans-serif;font-size:14px;font-weight:400;color:var(--cr2);letter-spacing:0.05em}
+.bank-val.acc{font-family:'Italiana',serif;font-size:16px;color:var(--gd2);letter-spacing:0.08em}
+.copy-btn{
+  background:rgba(196,150,90,0.18);border:0.8px solid rgba(196,150,90,0.35);
+  color:var(--gd2);font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;
+  padding:4px 10px;cursor:pointer;letter-spacing:0.08em;
+  transition:background 0.2s;
+}
+.copy-btn:hover{background:rgba(196,150,90,0.3)}
+.copy-toast{
+  display:none;font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;
+  color:var(--gd2);text-align:center;margin-top:6px;font-style:italic;
+}
+.gift-note{font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:rgba(250,245,238,0.35);text-align:center;line-height:1.8;font-style:italic}
+
+/* ── RSVP ── */
+#s-rsvp .s-label{color:var(--gd2)}
+#s-rsvp .s-title{color:var(--cr)}
+.rsvp-box{max-width:310px;width:100%;margin-top:8px}
+.rsvp-desc{font-family:'Athiti',sans-serif;font-size:14px;font-weight:300;color:rgba(250,245,238,0.65);line-height:1.9;text-align:center;margin-bottom:22px}
+.rsvp-link-btn{
+  display:block;width:100%;padding:17px;
+  background:var(--gd);color:var(--dk);
+  text-decoration:none;font-family:'Italiana',serif;font-size:18px;
+  letter-spacing:0.06em;text-align:center;border:none;cursor:pointer;
+  transition:background 0.25s,transform 0.2s,box-shadow 0.2s;
+}
+.rsvp-link-btn:hover{background:var(--gd2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,150,90,0.3)}
+.rsvp-info{margin-top:16px;padding:14px 16px;border:0.8px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04)}
+.rsvp-info p{font-family:'Athiti',sans-serif;font-size:13px;font-weight:300;color:rgba(250,245,238,0.55);line-height:1.9}
+.rsvp-info strong{font-weight:500;color:var(--gd2)}
+.rsvp-deadline{margin-top:14px;font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;letter-spacing:0.18em;color:rgba(250,245,238,0.35);text-align:center;text-transform:uppercase}
+
+/* ── CLOSING ── */
+.close-quote{font-family:'Athiti',sans-serif;font-weight:300;font-size:clamp(14px,3.8vw,17px);color:var(--br3);line-height:2.1;text-align:center;max-width:290px}
+.close-names{font-family:'Italiana',serif;font-size:clamp(30px,8vw,42px);color:var(--br);margin-top:6px}
+.close-date{font-family:'Athiti',sans-serif;font-weight:300;font-size:12px;letter-spacing:0.22em;color:var(--br3);margin-top:5px}
+.close-footer{font-family:'Athiti',sans-serif;font-size:10px;font-weight:300;letter-spacing:0.14em;color:var(--cr4);margin-top:44px}
+
+/* ── FADE-IN ── */
+.fi{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ ENVELOPE ═══════════ -->
+<div id="env-page" onclick="openEnv()">
+  <!-- BIG BOW -->
+  <svg width="220" height="115" viewBox="0 0 220 115" fill="none" style="margin-bottom:-8px;position:relative;z-index:2">
+    <path d="M110 60 C94 32,26 8,14 36 C4 58,46 76,110 60Z" fill="#8C2D35" opacity="0.93"/>
+    <path d="M110 60 C94 32,32 18,24 42 C18 60,50 74,110 60Z" fill="#A33840" opacity="0.5"/>
+    <path d="M110 60 C126 32,194 8,206 36 C216 58,174 76,110 60Z" fill="#8C2D35" opacity="0.93"/>
+    <path d="M110 60 C126 32,188 18,196 42 C202 60,170 74,110 60Z" fill="#A33840" opacity="0.5"/>
+    <path d="M104 68 C90 84,68 96,50 115" stroke="#8C2D35" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+    <path d="M116 68 C130 84,152 96,170 115" stroke="#8C2D35" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="110" cy="63" rx="15" ry="11" fill="#6B2228"/>
+    <ellipse cx="110" cy="61" rx="10" ry="7" fill="#8C2D35"/>
+    <ellipse cx="90" cy="37" rx="12" ry="7" transform="rotate(-26 90 37)" fill="#B84050" opacity="0.28"/>
+    <ellipse cx="130" cy="37" rx="12" ry="7" transform="rotate(26 130 37)" fill="#B84050" opacity="0.28"/>
+    <path d="M110 60 C94 32,26 8,14 36" stroke="#6B2228" stroke-width="0.8" fill="none" opacity="0.45"/>
+    <path d="M110 60 C126 32,194 8,206 36" stroke="#6B2228" stroke-width="0.8" fill="none" opacity="0.45"/>
+  </svg>
+
+  <div class="env-card">
+    <div class="ecorn tl"></div><div class="ecorn tr"></div>
+    <div class="ecorn bl"></div><div class="ecorn br"></div>
+    <p class="env-to">เรียน ผู้มีเกียรติทุกท่าน</p>
+    <div style="width:36px;height:1px;background:linear-gradient(to right,transparent,var(--gd2),transparent);margin:10px auto"></div>
+    <div class="env-names">Phol<br><span class="env-and">&amp;<p></p></span>Catdy</div>
+    <p class="env-date">12 · 02 · 2568</p>
+    <div class="env-seal"><span>P&amp;C</span></div>
+    <p class="tap-txt">แตะเพื่อเปิด</p>
+  </div>
+
+  
+  <div class="env-hint">✦ tap to open ✦</div>
+</div>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div id="main">
+
+<!-- ── HERO ── -->
+<section id="s-hero">
+  <svg width="155" height="84" viewBox="0 0 155 84" fill="none" style="margin-bottom:4px" class="fi">
+    <path d="M77 44 C64 22,14 4,8 26 C2 44,34 56,77 44Z" fill="#8C2D35" opacity="0.9"/>
+    <path d="M77 44 C90 22,141 4,147 26 C153 44,120 56,77 44Z" fill="#8C2D35" opacity="0.9"/>
+    <path d="M73 50 C62 62,44 72,28 84" stroke="#8C2D35" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <path d="M81 50 C92 62,110 72,126 84" stroke="#8C2D35" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="77" cy="46" rx="11" ry="8" fill="#6B2228"/>
+    <ellipse cx="77" cy="44" rx="7" ry="5.5" fill="#8C2D35"/>
+    <ellipse cx="62" cy="27" rx="9" ry="5.5" transform="rotate(-25 62 27)" fill="#B84050" opacity="0.28"/>
+    <ellipse cx="92" cy="27" rx="9" ry="5.5" transform="rotate(25 92 27)" fill="#B84050" opacity="0.28"/>
+  </svg>
+
+  <div class="hero-box fi" style="transition-delay:0.1s">
+    <div class="hcorn tl"></div><div class="hcorn tr"></div>
+    <div class="hcorn bl"></div><div class="hcorn br"></div>
+    <p class="hero-pre">ขอเชิญร่วมเป็นสักขีพยาน</p>
+    <div class="h-name">Phol</div>
+    <span class="h-amp">&amp;</span>
+    <div class="h-name">Catdy</div>
+    <p class="hero-full">Thossaphol &amp; Pinon</p>
+    <div class="thin-rule"></div>
+    <p class="hero-date-txt">12 · 02 · 2568</p>
+    <p class="hero-invite">ในวันมงคลสมรสของเรา</p>
+  </div>
+  <div class="scr-arrow">
+    <span>เลื่อนลง</span>
+    <svg width="13" height="17" viewBox="0 0 13 17"><path d="M6.5 0v11M1 7.5l5.5 6.5 5.5-6.5" stroke="#A87050" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg>
+  </div>
+</section>
+
+<!-- ── STORY ── -->
+<section id="s-story">
+  <p class="s-label fi">Our Story</p>
+  <h2 class="s-title fi">เรื่องราวของเรา</h2>
+  <div class="thin-rule fi" style="margin-bottom:32px"></div>
+  <div class="tl-wrap">
+    <div class="tl-row"><div class="tl-num">&amp;</div><div class="tl-text"><h3>จุดเริ่มต้น</h3><p>วันที่ชะตาฟ้าพาให้เราสองคนมาพบกัน ต้นทางที่ไม่มีวันลืม</p></div></div>
+    <div class="tl-row"><div class="tl-num">&amp;</div><div class="tl-text"><h3>ช่วงเวลาที่ดีที่สุด</h3><p>ทุกวันที่ผ่านมาเต็มไปด้วยเสียงหัวเราะ ความอบอุ่น และความทรงจำที่ไม่อาจลืม</p></div></div>
+    <div class="tl-row"><div class="tl-num">&amp;</div><div class="tl-text"><h3>คืนที่เขาขอแต่งงาน</h3><p>ท่ามกลางแสงเทียนและดวงดาว Phol หมอบลงพร้อมแหวนที่ส่องประกาย และ Catdy ตอบว่า "ใช่"</p></div></div>
+    <div class="tl-row"><div class="tl-num">&amp;</div><div class="tl-text"><h3>วันแต่งงานของเรา</h3><p>ขอเชิญทุกท่านมาร่วมเป็นส่วนหนึ่งในวันสำคัญที่สุดในชีวิตของเรา</p></div></div>
+  </div>
+</section>
+
+<!-- ── DETAILS ── -->
+<section id="s-details">
+  <p class="s-label fi">The Details</p>
+  <h2 class="s-title fi">รายละเอียดงาน</h2>
+  <div class="thin-rule fi" style="margin-bottom:20px"></div>
+  <div class="det-grid">
+    <div class="det-card"><span class="det-icon">🕐</span><h3>เวลา</h3><p>17:00 น.</p><small>เป็นต้นไป</small></div>
+    <div class="det-card"><span class="det-icon">📅</span><h3>วันที่</h3><p>12 ก.พ. 2568</p><small>วันพฤหัสบดี</small></div>
+    <div class="det-card full"><span class="det-icon">📍</span><src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.5464522967265!2d100.5372336!3d13.7458296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQ0JzQ1LjAiTiAxMDDCsDMyJzEzLjAiRQ!5e0!3m2!1sth!2sth!4v1700000000000!5m2!1sth!2sth"></src><h3>สถานที่</h3><p>The Grand Ballroom</p><small>กรุงเทพมหานคร</small></div>
+    <div class="det-card full"><span class="det-icon">👗</span><h3>การแต่งกาย</h3><p>Semi-Formal</p><small>Earth Tone · Cream · Beige</small></div>
+  </div>
+</section>
+
+<!-- ── GALLERY (Pre-Wedding) ── -->
+<section id="s-gallery">
+  <p class="s-label fi">Pre-Wedding</p>
+  <h2 class="s-title fi">ภาพของเราสองคน</h2>
+  <div class="thin-rule fi" style="margin-bottom:6px"></div>
+  <p class="gallery-note fi">★ เจ้าของการ์ด: แตะที่ช่องเพื่ออัปโหลดรูป Pre-Wedding ค่ะ</p>
+
+  <div class="gallery-grid fi">
+    <!-- slot 1 — tall left -->
+    <div class="gallery-slot tall" id="gslot-0" onclick="triggerGallery(0)">
+      <div class="slot-placeholder"><span>🌸</span><p>รูปที่ 1</p></div>
+      <img id="gimg-0" alt="pre-wedding 1">
+    </div>
+    <!-- right column: 3 small -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="gallery-slot" id="gslot-1" onclick="triggerGallery(1)" style="aspect-ratio:1/1">
+        <div class="slot-placeholder"><span>🌸</span><p>รูปที่ 2</p></div>
+        <img id="gimg-1" alt="pre-wedding 2">
+      </div>
+      <div class="gallery-slot" id="gslot-2" onclick="triggerGallery(2)" style="aspect-ratio:1/1">
+        <div class="slot-placeholder"><span>🌸</span><p>รูปที่ 3</p></div>
+        <img id="gimg-2" alt="pre-wedding 3">
+      </div>
+      <div class="gallery-slot" id="gslot-3" onclick="triggerGallery(3)" style="aspect-ratio:1/1">
+        <div class="slot-placeholder"><span>🌸</span><p>รูปที่ 4</p></div>
+        <img id="gimg-3" alt="pre-wedding 4">
+      </div>
+    </div>
+    <!-- bottom wide -->
+    <div class="gallery-slot full" id="gslot-4" onclick="triggerGallery(4)" style="aspect-ratio:16/7">
+      <div class="slot-placeholder"><span>🌸</span><p>รูปที่ 5 (wide)</p></div>
+      <img id="gimg-4" alt="pre-wedding 5">
+    </div>
+  </div>
+  <!-- hidden file inputs -->
+  <input type="file" accept="image/*" id="gfile-0" style="display:none" onchange="loadGalleryImg(0,this)">
+  <input type="file" accept="image/*" id="gfile-1" style="display:none" onchange="loadGalleryImg(1,this)">
+  <input type="file" accept="image/*" id="gfile-2" style="display:none" onchange="loadGalleryImg(2,this)">
+  <input type="file" accept="image/*" id="gfile-3" style="display:none" onchange="loadGalleryImg(3,this)">
+  <input type="file" accept="image/*" id="gfile-4" style="display:none" onchange="loadGalleryImg(4,this)">
+  <p class="gallery-upload-hint fi">* รูปจะแสดงเฉพาะในอุปกรณ์นี้ ควรใส่รูปก่อนส่งให้แขกค่ะ</p>
+</section>
+
+<!-- ── MUSIC ── -->
+<section id="s-music">
+  <p class="s-label fi">Our Song</p>
+  <h2 class="s-title fi">เพลงของเราสองคน</h2>
+  <div class="thin-rule fi" style="margin-bottom:6px"></div>
+
+  <div class="music-box fi">
+    <div class="vinyl-wrap">
+      <div class="vinyl" id="vinyl-disc">
+        <div class="vinyl-center">♫</div>
+      </div>
+    </div>
+
+    <!-- ★ แก้ชื่อเพลงที่นี่ -->
+
+    <p class="song-artist" id="song-artist-txt">ชื่อศิลปิน</p>
+
+    <div class="mu-controls">
+      <button class="mu-play-btn" id="mu-play-btn" onclick="togglePlay()">▶</button>
+      <input type="range" class="mu-progress" id="mu-progress" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)">
+      <span class="mu-time" id="mu-time">0:00</span>
+    </div>
+
+    <!-- ★ hidden audio — เจ้าของการ์ดใส่ src เพลงที่นี่ -->
+    <audio id="mu-audio" preload="auto">
+      <!-- ★ แทน src="" ด้วย URL ไฟล์ MP3 ของคุณ เช่น src="https://youtu.be/OYPiXBIgvJ8?si=UmyaaBkov0LymiQo" -->
+    </audio>
+
+    <p class="mu-note">♪  ♡</p>
+
+    <div class="owner-hint">
+      <strong style="color:var(--br2);font-weight:500">★ สำหรับเจ้าของการ์ด:</strong><br>
+      แก้ <code>src=""</code> ใน &lt;audio&gt; ด้วย URL ไฟล์ MP3<br>
+      และแก้ชื่อเพลง/ศิลปินใน song-title-txt / song-artist-txt
+    </div>
+  </div>
+</section>
+
+<!-- ── GIFT ── -->
+<section id="s-gift">
+  <p class="s-label fi">Gift</p>
+  <h2 class="s-title fi" style="color:var(--cr2)">ของขวัญ</h2>
+  <div class="thin-rule fi" style="background:linear-gradient(to right,transparent,rgba(212,174,120,0.5),transparent);margin-bottom:10px"></div>
+
+  <div class="gift-wrap">
+    <p class="gift-intro fi">
+      สำหรับท่านที่ไม่สะดวกมาในวันงาน<br>
+      สามารถมอบความรักผ่านช่องทางนี้ได้ค่ะ ♡
+    </p>
+
+    <!-- QR CODE CARD -->
+    <div class="gift-card fi">
+      <h3>QR Code</h3>
+      <p class="gift-sub">สแกนเพื่อโอนเงิน</p>
+      <div class="qr-zone" onclick="document.getElementById('qr-file').click()">
+        <div class="qr-ph" id="qr-ph">
+          <span>📱</span>
+          <p>แตะเพื่ออัปโหลด<br>รูป QR Code</p>
+        </div>
+        <img id="qr-img" alt="QR Code">
+      </div>
+      <input type="file" id="qr-file" accept="image/*" style="display:none" onchange="loadQR(this)">
+      <p style="font-family:'Athiti',sans-serif;font-size:11px;font-weight:300;color:rgba(250,245,238,0.4);text-align:center;margin-top:8px;font-style:italic">* อัปโหลด QR Code PromptPay / พร้อมเพย์ ของคุณ</p>
+    </div>
+
+    <!-- BANK ACCOUNT CARD -->
+    <div class="bank-card fi">
+      <h3>เลขบัญชีธนาคาร</h3>
+      <!-- ★ แก้ข้อมูลบัญชีที่นี่ -->
+      <div class="bank-row">
+        <span class="bank-label">ธนาคาร</span>
+        <span class="bank-val">กสิกรไทย (KBANK)</span>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">ชื่อบัญชี</span>
+        <span class="bank-val">นาย Thossaphol / นางสาว Pinon</span>
+      </div>
+      <div class="bank-row" style="margin-top:4px">
+        <span class="bank-label">เลขบัญชี</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="bank-val acc" id="acc-num">570 4669 554</span>
+          <button class="copy-btn" onclick="copyAcc()">คัดลอก</button>
+        </div>
+      </div>
+      <p class="copy-toast" id="copy-toast">✓ คัดลอกแล้วค่ะ</p>
+    </div>
+
+    <p class="gift-note fi">
+      ขอบคุณสำหรับทุกน้ำใจและความรักที่มอบให้นะคะ ♡<br>
+      ไม่ว่าจะมาหรือไม่มา การที่คุณเป็นส่วนหนึ่งในชีวิตเรา<br>
+      คือสิ่งที่มีค่าที่สุดเสมอค่ะ
+    </p>
+  </div>
+</section>
+
+<!-- ── RSVP ── -->
+<section id="s-rsvp">
+  <p class="s-label fi">RSVP</p>
+  <h2 class="s-title fi" style="color:var(--cr)">ยืนยันการเข้าร่วม</h2>
+  <div class="thin-rule fi" style="background:linear-gradient(to right,transparent,rgba(212,174,120,0.55),transparent);margin-bottom:18px"></div>
+  <div class="rsvp-box fi">
+    <p class="rsvp-desc">
+      กรุณาแจ้งยืนยันการเข้าร่วมงาน<br>
+      ผ่านแบบฟอร์มด้านล่างนี้ค่ะ ♡<br>
+      <span style="font-size:12px;opacity:0.5">กรุณาตอบรับภายใน 20 มกราคม 2568</span>
+    </p>
+    <!-- ★ แทนที่ href ด้วยลิงก์ Google Form ของคุณ -->
+    <a class="rsvp-link-btn" href="https://forms.gle/XXXXXXXXXXXXXXXX" target="_blank" rel="noopener">
+      ✦ &nbsp;ตอบรับการเข้าร่วมงาน&nbsp; ✦
+    </a>
+    <div class="rsvp-info">
+      <p><strong>ฟอร์มมีให้กรอก:</strong> ชื่อ-นามสกุล · จำนวนผู้เข้าร่วม<br>การแพ้อาหาร / ข้อจำกัดพิเศษ<br>และฝากคำอวยพรถึงเราได้เลยค่ะ 🤍</p>
+    </div>
+    <p class="rsvp-deadline">✦ &nbsp;ปิดรับ 20 มกราคม 2568&nbsp; ✦</p>
+  </div>
+</section>
+
+<!-- ── CLOSING ── -->
+<section id="s-close">
+  <svg width="118" height="66" viewBox="0 0 118 66" fill="none" style="margin-bottom:22px" class="fi">
+    <path d="M59 36 C49 18,10 3,5 22 C1 36,26 46,59 36Z" fill="#8C2D35" opacity="0.87"/>
+    <path d="M59 36 C69 18,108 3,113 22 C117 36,92 46,59 36Z" fill="#8C2D35" opacity="0.87"/>
+    <path d="M56 41 C47 52,34 61,22 66" stroke="#8C2D35" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M62 41 C71 52,84 61,96 66" stroke="#8C2D35" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="59" cy="38" rx="9" ry="6.5" fill="#6B2228"/>
+    <ellipse cx="59" cy="37" rx="6" ry="4.5" fill="#8C2D35"/>
+    <ellipse cx="47" cy="22" rx="7" ry="4" transform="rotate(-24 47 22)" fill="#B84050" opacity="0.26"/>
+    <ellipse cx="71" cy="22" rx="7" ry="4" transform="rotate(24 71 22)" fill="#B84050" opacity="0.26"/>
+  </svg>
+
+  <p class="close-quote fi">
+    "ขอบคุณที่เป็นส่วนหนึ่ง<br>
+    ในเรื่องราวความรักของเรา<br>
+    การมีคุณอยู่ในวันนั้น<br>
+    ทำให้วันนั้นสมบูรณ์แบบ"
+  </p>
+  <div class="thin-rule fi" style="margin:22px auto"></div>
+  <p class="close-names fi">Phol &amp; Catdy</p>
+  <p class="close-date fi">12 · 02 · 2568</p>
+  <p class="close-footer fi">Made with ♡ for Phol &amp; Catdy</p>
+</section>
+
+</div><!-- #main -->
+
+<script>
+/* ── open envelope ── */
+function openEnv(){
+  const ep=document.getElementById('env-page');
+  ep.classList.add('fly-away');
+  setTimeout(()=>{
+    ep.style.display='none';
+    document.body.classList.add('unlocked');
+    const m=document.getElementById('main');
+    m.classList.add('show');
+    initHero(); initObs();
+  },750);
+}
+
+function initHero(){
+  document.querySelectorAll('#s-hero .fi').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('vis'),150+i*110);
+  });
+}
+
+function initObs(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.fi:not(#s-hero .fi),.tl-row,.det-card').forEach(el=>obs.observe(el));
+}
+
+/* ── gallery ── */
+function triggerGallery(n){ document.getElementById('gfile-'+n).click(); }
+function loadGalleryImg(n,input){
+  if(!input.files[0]) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById('gimg-'+n);
+    img.src=e.target.result;
+    img.style.display='block';
+    document.querySelector('#gslot-'+n+' .slot-placeholder').style.display='none';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+/* ── QR code ── */
+function loadQR(input){
+  if(!input.files[0]) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById('qr-img');
+    img.src=e.target.result;
+    img.style.display='block';
+    document.getElementById('qr-ph').style.display='none';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+/* ── copy account ── */
+function copyAcc(){
+  const acc=document.getElementById('acc-num').textContent;
+  navigator.clipboard.writeText(acc).catch(()=>{});
+  const t=document.getElementById('copy-toast');
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',2200);
+}
+
+/* ── music player ── */
+const aud=document.getElementById('mu-audio');
+const playBtn=document.getElementById('mu-play-btn');
+const prog=document.getElementById('mu-progress');
+const timeEl=document.getElementById('mu-time');
+const vinyl=document.getElementById('vinyl-disc');
+let playing=false;
+
+function togglePlay(){
+  if(!aud.src||aud.src===window.location.href){
+    timeEl.textContent='♪';return;
+  }
+  if(playing){aud.pause();}else{aud.play().catch(()=>{});}
+}
+aud.onplay=()=>{playing=true;playBtn.textContent='⏸';vinyl.classList.add('playing')};
+aud.onpause=()=>{playing=false;playBtn.textContent='▶';vinyl.classList.remove('playing')};
+aud.ontimeupdate=()=>{
+  if(!aud.duration) return;
+  const pct=(aud.currentTime/aud.duration)*100;
+  prog.value=pct;
+  const m=Math.floor(aud.currentTime/60);
+  const s=Math.floor(aud.currentTime%60).toString().padStart(2,'0');
+  timeEl.textContent=m+':'+s;
+};
+aud.onended=()=>{playing=false;playBtn.textContent='▶';vinyl.classList.remove('playing');prog.value=0;timeEl.textContent='0:00'};
+function seekAudio(v){
+  if(aud.duration){aud.currentTime=(v/100)*aud.duration;}
+}
+</script>
+</body>
+</html>
